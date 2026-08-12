@@ -1,13 +1,13 @@
 import styled from 'styled-components';
 
 function App() {
-  const name = import.meta.env.VITE_NAME; // '안서현' 안해도 .env파일로
-  const role = 'Frontend Developer';
-  const message = '프론트엔드';
-  const bgColor = '#fef3e2';
-  const avatar = '🦁';
-  const showBadge = true;
-  const socialUrl = '개인 깃허브 링크';
+  const name = import.meta.env.VITE_NAME; // '안서현' 안해도 .env파일로, vercel 들어가서 key와 value 설정하고 deploy
+  const role = import.meta.env.VITE_ROLE;
+  const message = import.meta.env.VITE_MESSAGE;
+  const bgColor = import.meta.env.VITE_BG_COLOR;
+  const avatar = import.meta.env.VITE_AVATAR;
+  const showBadge = import.meta.env.VITE_SHOW_BADGE;
+  const socialUrl = import.meta.env.VITE_SOCIAL_URL; // 과제: 방법이 좀 다르다는 힌트
 
   return (
     <Wrapper>
@@ -20,7 +20,7 @@ function App() {
         {socialUrl && (
           <Link href={socialUrl} target="_blank" rel="noreferrer">
             깃허브 링크
-          </Link>
+          </Link> // 멋사링크로는 배포못함 개인깃허브링크로
         )}
       </Card>
     </Wrapper>
